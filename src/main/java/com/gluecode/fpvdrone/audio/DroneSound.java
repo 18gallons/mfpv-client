@@ -9,25 +9,24 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+// Removed OnlyIn imports - no longer needed
 
-@OnlyIn(Dist.CLIENT)
+// Removed @OnlyIn annotation - no longer used in modern Minecraft/NeoForge
 public class DroneSound extends AbstractTickableSoundInstance {
-  private final LocalPlayer player;
-  
-  public DroneSound(LocalPlayer playerIn) {
-    super(SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS);
-    this.player = playerIn;
-    this.looping = true;
-    this.delay = 0;
-    this.volume = 0.1F;
-  }
-  
-  public void tick() {
-    //        float throt = FastMath.clamp((InputHandler.throttle + 1F) * 0.5F, 0F, 1.0F);
-    if (!this.player.isRemoved() && ControllerReader.getArm()) {
-      this.x = (float) this.player.getX();
+    private final LocalPlayer player;
+
+    public DroneSound(LocalPlayer playerIn) {
+        super(SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS, player.getRandom());
+        this.player = playerIn;
+        this.looping = true;
+        this.delay = 0;
+        this.volume = 0.1F;
+    }
+
+    public void tick() {
+        //        float throt = FastMath.clamp((InputHandler.throttle + 1F) * 0.5F, 0F, 1.0F);
+        if (!this.player.isRemoved() && ControllerReader.getArm()) {
+            this.x = (float) this.player.getX();
       this.y = (float) this.player.getY();
       this.z = (float) this.player.getZ();
       
